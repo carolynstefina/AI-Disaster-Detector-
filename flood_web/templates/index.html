@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FloodSense AI — Flood Prediction System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Animated background -->
+  <div class="bg-layer">
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+    <div class="wave wave3"></div>
+    <div class="rain-container" id="rainContainer"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">🌊</span>
+      <span class="logo-text">FloodSense<span class="logo-ai"> AI</span></span>
+    </div>
+    <div class="header-badge">Powered by RandomForest ML</div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-tag">REAL-TIME FLOOD INTELLIGENCE</div>
+    <h1 class="hero-title">Predict.<br>Prepare.<br>Protect.</h1>
+    <p class="hero-sub">Enter any city to instantly assess flood risk using machine learning trained on environmental sensor data.</p>
+  </section>
+
+  <!-- Search Card -->
+  <main class="main-container">
+    <div class="search-card">
+      <label class="search-label">SELECT LOCATION</label>
+
+      <div class="search-wrap">
+        <input
+          type="text"
+          id="locationInput"
+          class="search-input"
+          placeholder="Type a city name…"
+          autocomplete="off"
+          list="locationList"
+        />
+        <datalist id="locationList">
+          {% for loc in locations %}
+          <option value="{{ loc }}"></option>
+          {% endfor %}
+        </datalist>
+        <button class="search-btn" id="predictBtn" onclick="predict()">
+          <span class="btn-text">ANALYZE</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+
+      <!-- Location chips -->
+      <div class="chips-label">AVAILABLE CITIES</div>
+      <div class="chips" id="cityChips">
+        {% for loc in locations %}
+        <span class="chip" onclick="selectCity('{{ loc }}')">{{ loc }}</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loader-wrap" id="loader">
+      <div class="loader-ring"></div>
+      <div class="loader-text">Analyzing environmental data…</div>
+    </div>
+
+    <!-- Result Card -->
+    <div class="result-card" id="resultCard">
+
+      <!-- Risk Banner -->
+      <div class="risk-banner" id="riskBanner">
+        <div class="risk-icon" id="riskIcon"></div>
+        <div class="risk-info">
+          <div class="risk-location" id="riskLocation"></div>
+          <div class="risk-level" id="riskLevel"></div>
+        </div>
+        <div class="risk-pct" id="riskPct"></div>
+      </div>
+
+      <!-- Gauge -->
+      <div class="gauge-wrap">
+        <svg class="gauge-svg" viewBox="0 0 220 130">
+          <path class="gauge-bg"  d="M20,110 A90,90 0 0,1 200,110" />
+          <path class="gauge-fill" id="gaugeFill" d="M20,110 A90,90 0 0,1 200,110"
+                stroke-dasharray="283" stroke-dashoffset="283"/>
+          <text x="110" y="100" class="gauge-pct-text" id="gaugePctText">0%</text>
+          <text x="110" y="118" class="gauge-label-text">FLOOD PROBABILITY</text>
+        </svg>
+        <div class="gauge-markers">
+          <span>0%</span><span>50%</span><span>100%</span>
+        </div>
+      </div>
+
+      <!-- Env Data Grid -->
+      <div class="section-title">ENVIRONMENTAL DATA</div>
+      <div class="env-grid" id="envGrid"></div>
+
+      <!-- Tips -->
+      <div class="section-title" id="tipsTitle"></div>
+      <ul class="tips-list" id="tipsList"></ul>
+
+      <!-- Reset -->
+      <button class="reset-btn" onclick="reset()">← CHECK ANOTHER CITY</button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span>🌊 FloodSense AI</span>
+    <span>Built with Flask + RandomForestRegressor + scikit-learn</span>
+    <span>50 Indian Cities Dataset</span>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
